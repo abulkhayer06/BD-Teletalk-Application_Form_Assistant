@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Auto Job Fill</title>
+    <link rel="icon" type="image/png" href="/assets/icon48-i5fdD8eL.png" />
+    <script type="module" crossorigin src="/src/popup/popup.js"></script>
+    <link rel="modulepreload" crossorigin href="/chunks/theme-DkqW7pFe.js">
+    <link rel="stylesheet" crossorigin href="/assets/theme-BzDFPzU7.css">
+    <link rel="stylesheet" crossorigin href="/assets/popup-BVM3Henu.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="topbar">
+        <div class="brand-row">
+          <img class="brand-logo" src="/assets/icon48-i5fdD8eL.png" alt="" width="32" height="32" />
+          <div>
+            <div class="brand">Free Auto Job Fill</div>
+            <div class="subtitle">Offline autofill · saved on this device</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg id="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+            <svg id="icon-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm-1 16.5h2v-2.9h-2v2.9zm-6.44-4.95l-1.79-1.79-1.41 1.41 1.79 1.79 1.41-1.41z"/></svg>
+          </button>
+          <button id="settings-toggle" class="icon-button" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+        </div>
+      </header>
+
+      <section id="main-view" hidden>
+        <aside class="compatibility-notice" role="note">
+          <strong>Supported websites</strong>
+          <span>Teletalk and supported Bangladesh government job application forms. Check every field before submitting.</span>
+        </aside>
+        <form id="fill-form">
+          <label for="phone">Search by name, mobile number or NID</label>
+          <div class="phone-row">
+            <input id="phone" type="text" inputmode="search" list="saved-phones" placeholder="Name, mobile or NID…" autocomplete="off" />
+            <button id="fill-button" class="primary fill-button" type="submit" disabled>Fill up</button>
+          </div>
+          <datalist id="saved-phones"></datalist>
+        </form>
+        <div id="search-results" class="search-results" role="group" aria-label="Matching applicants" hidden></div>
+        <div id="profile-preview" class="profile-preview" hidden>
+          <img id="profile-photo" alt="Applicant photo" hidden />
+          <span id="profile-initial" class="profile-initial" aria-hidden="true">?</span>
+          <div class="profile-text">
+            <div id="profile-name" class="profile-name"></div>
+            <div id="profile-phone" class="profile-phone"></div>
+            <div id="profile-details" class="profile-details"></div>
+          </div>
+        </div>
+        <div id="fill-status" class="status" role="status" aria-live="polite"></div>
+        <div class="actions">
+          <button id="capture-page" class="secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Capture from page</button>
+          <button id="add-record" class="secondary" type="button">＋ Add New Data</button>
+          <button id="edit-records" class="secondary" type="button">Edit Page</button>
+        </div>
+        <label class="toggle-row" for="auto-capture">
+          <span>
+            <strong>Auto capture</strong>
+            <small>Save the person's filled values from this page automatically</small>
+          </span>
+          <input id="auto-capture" type="checkbox" checked />
+        </label>
+        <p id="record-hint" class="hint"></p>
+      </section>
+
+      <section id="settings-view" hidden>
+        <h1>Settings</h1>
+        <p class="hint">Everything stays in this browser. No account, no server, and no internet connection is used.</p>
+        <div id="storage-info" class="storage-info" role="status" aria-live="polite"></div>
+        <button id="open-manager" class="secondary" type="button">Open full Data Manager</button>
+        <button id="clear-data" class="secondary danger" type="button">Delete all saved data</button>
+        <button id="settings-back" class="primary" type="button">Back</button>
+        <div id="settings-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <footer class="popup-footer">Free Auto Job Fill · Developed by Abul Khayer · Independent tool, not affiliated with Teletalk · CAPTCHA, declaration and Submit are never filled or clicked by the extension.</footer>
+    </main>
+  </body>
+</html>

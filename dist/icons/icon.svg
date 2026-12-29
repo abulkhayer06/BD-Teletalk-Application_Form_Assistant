@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Free Auto Job Fill">
+  <rect width="128" height="128" rx="28" fill="#6750A4"/>
+  <rect x="27" y="18" width="66" height="92" rx="10" fill="#FFFFFF"/>
+  <rect x="39" y="34" width="42" height="7" rx="3.5" fill="#6750A4" opacity="0.28"/>
+  <rect x="39" y="48" width="42" height="7" rx="3.5" fill="#6750A4" opacity="0.28"/>
+  <rect x="39" y="62" width="28" height="7" rx="3.5" fill="#6750A4" opacity="0.28"/>
+  <circle cx="93" cy="93" r="20" fill="#EADDFF" stroke="#6750A4" stroke-width="6"/>
+  <path d="M84 93.5l6 6 11-13" fill="none" stroke="#4F378B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
