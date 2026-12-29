@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Auto Job Fill — Data Manager</title>
+    <link rel="icon" type="image/png" href="../icons/icon48.png" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="./edit.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#saved-records">Skip to saved records</a>
+    <header class="app-header">
+      <a class="brand" href="#" aria-label="Free Auto Job Fill home"><img class="brand-logo" src="../icons/icon48.png" alt="" width="32" height="32" />Free Auto Job Fill <span>Data Manager · v1.7.2</span></a>
+      <div class="header-actions">
+        <div class="seg" role="radiogroup" aria-label="Theme">
+          <button class="seg-item" id="theme-light" type="button" role="radio" aria-checked="false" data-theme-value="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm-1 16.5h2v-2.9h-2v2.9zm-6.44-4.95l-1.79-1.79-1.41 1.41 1.79 1.79 1.41-1.41z"/></svg><span class="seg-label">Light</span></button>
+          <button class="seg-item" id="theme-system" type="button" role="radio" aria-checked="true" data-theme-value="system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg><span class="seg-label">System</span></button>
+          <button class="seg-item" id="theme-dark" type="button" role="radio" aria-checked="false" data-theme-value="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg><span class="seg-label">Dark</span></button>
+        </div>
+        <div class="offline-badge" title="Everything is stored in this browser. No internet connection is used."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>Offline · stored on this device</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel" id="record-editor" hidden>
+        <div class="section-heading">
+          <div><h1 id="form-title">Add a record</h1><p>Save personal details on this device — nothing is uploaded anywhere.</p></div>
+          <div class="section-heading-actions">
+            <button id="cancel-edit" class="button secondary" type="button">Close</button>
+          </div>
+        </div>
+
+        <section class="photo-card" id="photo-card" aria-labelledby="photo-title">
+          <div class="photo-heading">
+            <div>
+              <h2 id="photo-title">Applicant photo</h2>
+              <p>Auto capture opens the camera for every new person, so the same photo can be reused next time.</p>
+            </div>
+            <label class="toggle" for="auto-capture">
+              <span>Auto photo capture</span>
+              <input id="auto-capture" type="checkbox" checked />
+            </label>
+          </div>
+          <div class="photo-body">
+            <div class="photo-stage">
+              <video id="photo-video" playsinline muted autoplay hidden></video>
+              <img id="photo-preview" alt="Applicant photo preview" hidden />
+              <div id="photo-placeholder" class="photo-placeholder">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM9 2L7.17 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2h-3.17L15 2H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg>
+                <span>Camera preview appears here</span>
+              </div>
+              <div id="photo-countdown" class="photo-countdown" role="status" aria-live="polite" hidden></div>
+            </div>
+            <div class="photo-actions">
+              <button id="photo-start" class="button secondary" type="button">Start camera</button>
+              <button id="photo-capture" class="button primary" type="button" hidden>Capture photo</button>
+              <button id="photo-retake" class="button secondary" type="button" hidden>Retake</button>
+              <button id="photo-upload" class="button secondary" type="button">Upload file</button>
+              <button id="photo-remove" class="button danger" type="button" hidden>Remove photo</button>
+              <input id="photo-file" type="file" accept="image/*" hidden />
+              <div id="photo-status" class="status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <form id="record-form">
+          <div id="field-sections"></div>
+          <div class="form-footer">
+            <div id="record-status" class="status" role="status" aria-live="polite"></div>
+            <button id="import-json-file" class="button secondary" type="button">Import JSON</button>
+            <button id="export-json" class="button secondary" type="button">Export JSON</button>
+            <button id="save-record" class="button primary" type="submit">Save Record</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel records-panel" id="saved-records">
+        <div class="section-heading records-heading">
+          <div><h1>Saved records</h1><p id="record-count">Loading records…</p></div>
+          <div class="records-actions">
+            <button id="backup-records" class="button secondary" type="button" title="Download every saved profile as one JSON file">Back up</button>
+            <button id="restore-records" class="button secondary" type="button" title="Load profiles from a backup file">Restore</button>
+            <button class="button secondary import-json-btn" type="button" title="Import a single record, an export file, or a Teletalk backup">Import JSON</button>
+            <button id="add-record" class="button primary" type="button">Add New Data</button>
+            <input id="search" class="search" type="search" placeholder="Search name, mobile or NID…" aria-label="Search name, mobile or NID" />
+          </div>
+        </div>
+        <div id="records-list" class="records-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">Free Auto Job Fill · Developed by Abul Khayer · Independent tool, not affiliated with Teletalk</footer>
+
+    <input id="json-file" type="file" accept=".json,application/json" hidden />
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./edit.ts"></script>
+  </body>
+</html>
