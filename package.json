@@ -1,0 +1,18 @@
+{
+  "name": "free-auto-fill-v1",
+  "version": "1.7.2",
+  "author": "Abul Khayer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "build:firefox": "npm run build && node tools/build-firefox.mjs",
+    "package:firefox": "npm run build:firefox && npx --yes web-ext@10.8.0 build --source-dir dist-firefox --artifacts-dir artifacts-firefox --overwrite-dest",
+    "lint:firefox": "npx --yes addons-linter@latest dist-firefox"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^6.2.6"
+  }
+}

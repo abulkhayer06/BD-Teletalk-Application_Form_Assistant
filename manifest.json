@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Free Auto Job Fill",
+  "version": "1.7.2",
+  "author": "Abul Khayer",
+  "description": "Private offline autofill for Teletalk and supported Bangladesh government job application forms. Records and applicant photos stay in your browser.",
+  "permissions": ["storage", "unlimitedStorage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Free Auto Job Fill"
+  },
+  "options_page": "src/edit/edit.html",
+  "background": {
+    "service_worker": "src/background/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.ts"],
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
